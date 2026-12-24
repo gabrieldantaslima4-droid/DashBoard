@@ -1,0 +1,12 @@
+{
+  "name": "nexpage-crm",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node servidor/local.mjs",
+    "test": "node --test servidor/crm.test.mjs"
+  }
+}

@@ -1,0 +1,20 @@
+# Render: New > Blueprint > escolha este repositório. O plano é pago porque o banco precisa de disco permanente.
+services:
+  - type: web
+    name: nexpage-crm
+    runtime: docker
+    plan: 0.5c-512mb
+    region: virginia
+    healthCheckPath: /saude
+    # Cada envio ao GitHub publica sozinho, depois que os testes passam.
+    autoDeployTrigger: checksPass
+    disk:
+      name: dados
+      mountPath: /app/dados
+      sizeGB: 2
+    envVars:
+      - key: CONFIAR_PROXY
+        value: "1"
+      # Senha de uso único, pedida ao criar a conta de administrador.
+      - key: CODIGO_INSTALACAO
+        generateValue: true
